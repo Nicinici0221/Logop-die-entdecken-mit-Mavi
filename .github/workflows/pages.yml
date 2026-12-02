@@ -1,0 +1,39 @@
+name: Mavi Website
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Dateien laden
+        uses: actions/checkout@v6
+      - name: GitHub Pages einrichten
+        uses: actions/configure-pages@v5
+      - name: Website zusammenstellen
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -R assets downloads _site/
+      - name: Website hochladen
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Website veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

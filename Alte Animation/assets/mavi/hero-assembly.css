@@ -1,0 +1,106 @@
+/* Preserve the original hero box and scroll stage. The generated animation and
+   its final poster share one fit, so settling never changes the composition. */
+#hero .mavi-hero-product-image {
+  height: auto;
+  aspect-ratio: 125 / 109;
+  overflow: visible;
+  isolation: isolate;
+  transform-origin: 50% 55%;
+}
+#hero .mavi-hero-product-image[data-assembly-state="loading"] {
+  /* Do not flash the final pose before the first generated frame is ready. */
+  opacity: 0;
+}
+#hero .mavi-hero-turn-poster,
+#hero .mavi-hero-turn-canvas {
+  position: absolute;
+  display: block;
+  width: 96%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1;
+  left: 2%;
+  top: -7.5%;
+  z-index: 3;
+  pointer-events: none;
+}
+#hero .mavi-hero-turn-canvas { display: none; }
+#hero .mavi-hero-product-image[data-poster-state="loading"] .mavi-hero-turn-poster,
+#hero .mavi-hero-product-image[data-poster-state="error"] .mavi-hero-turn-poster,
+#hero .mavi-hero-product-image[data-assembly-state="animating"] .mavi-hero-turn-poster {
+  visibility: hidden;
+}
+#hero .mavi-hero-product-image[data-poster-state="ready"] .mavi-hero-assembly,
+#hero .mavi-hero-product-image:has(.mavi-hero-turn-poster):not([data-poster-state]) .mavi-hero-assembly {
+  /* Without JavaScript, the native image is the final composition. */
+  visibility: hidden;
+}
+#hero .mavi-hero-product-image[data-assembly-state="animating"] .mavi-hero-turn-canvas {
+  display: block;
+  animation: mavi-hero-turn-reveal 180ms ease-out both;
+}
+@keyframes mavi-hero-turn-reveal {
+  from { opacity: .001; }
+  to { opacity: 1; }
+}
+/* Retain the original assembled product only as the image-error fallback. */
+#hero .mavi-hero-assembly {
+  position: absolute;
+  width: 95%;
+  aspect-ratio: 400 / 550;
+  left: 2.5%;
+  top: 0;
+  transform: translateY(-15.090909%);
+}
+#hero .mavi-hero-character {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 45.95818%;
+  transform: translate3d(-.75%, -4.909091%, 0) scale(.84);
+}
+#hero .mavi-hero-character img {
+  position: absolute;
+  display: block;
+  width: 92.13591%;
+  height: auto;
+  max-width: none;
+  left: 4.11573%;
+  top: 11.06490%;
+}
+#hero .mavi-hero-dock {
+  position: absolute;
+  display: block;
+  width: 89.436228%;
+  height: auto;
+  max-width: none;
+  left: 5.424526%;
+  top: 23.972681%;
+  transform-origin: 50% 60%;
+}
+#hero .mavi-hero-dock-back { z-index: 0; }
+#hero .mavi-hero-dock-front {
+  z-index: 2;
+  clip-path: url(#mavi-hero-dock-front-clip);
+}
+/* Place the existing feature markers on the corresponding parts of Mavi. */
+#hero .mavi-hero-panel-6-container { top: 16%; left: 33%; }
+#hero .mavi-hero-panel-7-container { top: 42%; left: 74%; }
+#hero .mavi-hero-panel-13-container { top: 85%; left: 35%; }
+@media (min-width: 810px) and (max-width: 1439.98px) {
+  #hero .mavi-hero-product-stage { top: 100px; }
+}
+@media (max-width: 809.98px) {
+  #hero .mavi-hero-product-image {
+    width: clamp(280px, 92vw, 360px);
+    height: auto;
+    aspect-ratio: 125 / 109;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero .mavi-hero-product-image { will-change: auto; }
+  #hero .mavi-hero-turn-canvas { display: none !important; }
+  #hero .mavi-hero-product-image[data-poster-state="ready"] .mavi-hero-turn-poster {
+    visibility: visible;
+  }
+}
