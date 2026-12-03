@@ -8698,7 +8698,8 @@ var maviMotion = (() => {
       element: callout,
       close: function () { show(false); },
       reposition: function () {
-        if (!open || !window.matchMedia('(max-width: 809.98px)').matches) {
+        if (!open) return;
+        if (!window.matchMedia('(max-width: 809.98px)').matches) {
           callout.removeAttribute('data-tooltip-side');
           return;
         }
