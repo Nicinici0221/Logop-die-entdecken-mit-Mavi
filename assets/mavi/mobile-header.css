@@ -1,0 +1,81 @@
+/* Center the mobile product in the first screen, with breathing room for its caption. */
+@media (max-width: 809.98px) {
+  #hero .mavi-hero-layout {
+    --mavi-mobile-product-width: clamp(304px, 104vw, 410px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    height: auto;
+    min-height: 100svh;
+    gap: clamp(56px, calc(5svh + 24px), 72px);
+    /* Half the product's 109 / 125 aspect ratio keeps its center at 50svh. */
+    padding: max(96px, calc(50svh - var(--mavi-mobile-product-width) * .436)) 0 32px;
+  }
+  #hero .mavi-hero-product-stage {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: center;
+    position: relative;
+    top: auto;
+    left: 50%;
+  }
+  #hero .mavi-hero-product-image {
+    width: var(--mavi-mobile-product-width);
+    height: auto;
+    aspect-ratio: 125 / 109;
+  }
+  #hero .mavi-hero-bottom {
+    grid-area: 2 / 1;
+    padding: 0 20px;
+    gap: 22px;
+    align-items: center;
+    isolation: isolate;
+  }
+  /* Keep the moving product faint behind the copy, without a hard panel edge. */
+  #hero .mavi-hero-bottom::before {
+    content: "";
+    position: absolute;
+    inset: -40px 0 -32px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--mavi-mobile-copy-scrim, 0);
+    background: linear-gradient(to bottom,
+      rgb(255 255 255 / 0),
+      rgb(255 255 255 / .97) 40px,
+      rgb(255 255 255 / .98) calc(100% - 32px),
+      #fff);
+  }
+  #hero .mavi-hero-caption,
+  #hero .mavi-hero-bottom-2 { align-items: center; }
+  #hero .mavi-hero-panel-9 { display: none; }
+  #hero .mavi-hero-caption { gap: 16px; }
+  #hero .mavi-hero-bottom-2 { gap: 14px; }
+  #hero .mavi-hero-layout-5 { justify-content: center; }
+  #hero .mavi-hero-copy-4 { max-width: 360px; }
+  #hero .mavi-hero-copy-4 p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  #hero .mavi-hero-panel-8-container,
+  #hero .mavi-rotating-words :is(.mavi-hero-panel-5, .mavi-hero-panel-11, .mavi-hero-panel-3) {
+    height: 24px;
+  }
+  #hero .mavi-hero-caption h6 {
+    --mavi-font-size: 18px;
+    --mavi-line-height: 24px;
+  }
+  #hero .mavi-hero-panel-14-container .mavi-navigation-layout-3 { padding: 14px 24px; }
+  #hero .mavi-hero-panel-14-container p {
+    --mavi-font-size: 16px;
+    --mavi-line-height: 1.4em;
+  }
+  #hero .mavi-hero-bottom .mavi-text {
+    --mavi-text-alignment: center;
+    text-align: center;
+  }
+}
+@media (max-width: 380px) {
+  /* The larger figure must not push the right-hand explanation off screen. */
+  #hero .mavi-hero-panel-7-container .mavi-hero-tooltip { margin-left: -20px; }
+}

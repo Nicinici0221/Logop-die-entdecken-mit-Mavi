@@ -1,0 +1,47 @@
+/* Fit the product and its complete caption into the visible desktop viewport. */
+@media (min-width: 810px) {
+  #hero {
+    --mavi-caption-space: 190px;
+    --mavi-hero-product-width: min(clamp(360px, 34.722222vw, 500px), calc((100svh - 310px) / .872));
+  }
+  #hero .mavi-hero-layout { height: 100svh; min-height: 0; }
+  #hero .mavi-hero-product-stage {
+    top: calc(96px + (100svh - 96px - var(--mavi-caption-space) - var(--mavi-hero-product-width) * .872) / 2);
+  }
+  #hero .mavi-hero-product-image { width: var(--mavi-hero-product-width); }
+
+  /* Anchor the face to the card's height, even when the image grows wider. */
+  #features .mavi-features-story-card .mavi-story-cat {
+    top: 50% !important;
+    transform: translateY(-45%) !important;
+  }
+}
+@media (min-width: 810px) and (max-width: 1099.98px) {
+  #hero {
+    --mavi-caption-space: 268px;
+    --mavi-hero-product-width: min(360px, calc((100svh - 390px) / .872));
+  }
+}
+@media (min-width: 1100px) and (max-width: 1439.98px) {
+  #hero .mavi-hero-panel-8-container { display: none; }
+  #hero .mavi-hero-bottom-2 {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #hero .mavi-hero-panel-12-container { display: block !important; }
+}
+/* Preserve the requested free-standing mobile speaker switch in every copy. */
+@media (max-width: 809.98px) {
+  #color .mavi-product-heading-2 > .mavi-donut-switch {
+    position: relative;
+    top: 64px;
+    z-index: 1;
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
