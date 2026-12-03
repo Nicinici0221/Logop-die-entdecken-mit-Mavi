@@ -18,9 +18,14 @@
     align-self: center;
     position: relative;
     top: auto;
-    left: 50%;
+    left: calc(50% - var(--mavi-mobile-product-width) * .5);
+    /* Let the feature cards share the header's stacking order. */
+    z-index: auto;
+    transform: none;
   }
   #hero .mavi-hero-product-image {
+    z-index: 1;
+    opacity: var(--mavi-mobile-art-opacity, 1);
     width: var(--mavi-mobile-product-width);
     height: auto;
     aspect-ratio: 125 / 109;
@@ -32,19 +37,27 @@
     align-items: center;
     isolation: isolate;
   }
-  /* Keep the moving product faint behind the copy, without a hard panel edge. */
+  /* A broad, continuous fade grows stronger downward and ends in solid white. */
   #hero .mavi-hero-bottom::before {
     content: "";
     position: absolute;
-    inset: -40px 0 -32px;
+    inset: calc(-1 * clamp(180px, 26svh, 260px)) 0 -32px;
     z-index: -1;
     pointer-events: none;
     opacity: var(--mavi-mobile-copy-scrim, 0);
     background: linear-gradient(to bottom,
       rgb(255 255 255 / 0),
-      rgb(255 255 255 / .97) 40px,
-      rgb(255 255 255 / .98) calc(100% - 32px),
-      #fff);
+      rgb(255 255 255 / .18) 25%,
+      rgb(255 255 255 / .7) 50%,
+      rgb(255 255 255 / .96) 70%,
+      #fff 90%);
+  }
+  #hero :is(.mavi-hero-panel-6-container, .mavi-hero-panel-7-container, .mavi-hero-panel-13-container) {
+    z-index: 5;
+    visibility: var(--mavi-mobile-hotspots-visibility, visible);
+  }
+  #hero .mavi-hotspot .mavi-hero-panel-10-container {
+    opacity: var(--mavi-mobile-art-opacity, 1);
   }
   #hero .mavi-hero-caption,
   #hero .mavi-hero-bottom-2 { align-items: center; }

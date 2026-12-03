@@ -8808,21 +8808,26 @@ var maviMotion = (() => {
     var wraps = $$('#hero .mavi-hero-product-stage'),
       hero = $('#hero');
     if (!wraps.length || !hero) return;
-    var lastP = -1, heroReduced = matchMedia('(prefers-reduced-motion: reduce)');
+    var lastP = -1, lastMobile = null, heroReduced = matchMedia('(prefers-reduced-motion: reduce)');
     function update() {
       var top = hero.getBoundingClientRect().top + window.scrollY,
         c = top - 1 - 0.5 * vh();
       var start = Math.max(c, 0),
         end = Math.max(c + hero.clientHeight, 0);
       var p = end > start ? Math.max(0, Math.min(1, (window.scrollY - start) / (end - start))) : window.scrollY >= end ? 1 : 0;
-      if (Math.abs(p - lastP) < 0.0005) return;
-      lastP = p;
       var mobile = window.matchMedia('(max-width: 809.98px)').matches;
+      if (Math.abs(p - lastP) < 0.0005 && mobile === lastMobile) return;
+      lastP = p;
+      lastMobile = mobile;
       var fade = mobile ? Math.min(1, p * 2.25) : p;
       hero.style.setProperty('--mavi-mobile-copy-scrim', mobile ? String(Math.min(1, p * 12)) : '0');
+      hero.style.setProperty('--mavi-mobile-art-opacity', mobile ? String(1 - fade) : '1');
+      hero.style.setProperty('--mavi-mobile-hotspots-visibility', mobile && fade >= 1 ? 'hidden' : 'visible');
       wraps.forEach(function (w) {
-        w.style.opacity = String(1 - fade);
-        w.style.transform = 'translateX(-50%)' + (heroReduced.matches ? '' : ' translateY(' + (1000 * p).toFixed(2) + 'px)');
+        // Relative positioning preserves the mobile path without trapping feature cards below the fade.
+        w.style.opacity = mobile ? '1' : String(1 - fade);
+        w.style.top = mobile ? (heroReduced.matches ? '0px' : (1000 * p).toFixed(2) + 'px') : '';
+        w.style.transform = mobile ? 'none' : 'translateX(-50%)' + (heroReduced.matches ? '' : ' translateY(' + (1000 * p).toFixed(2) + 'px)');
       });
     }
     window.addEventListener('scroll', update, {
