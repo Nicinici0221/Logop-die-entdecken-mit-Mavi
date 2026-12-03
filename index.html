@@ -8694,7 +8694,20 @@ var maviMotion = (() => {
     trigger.setAttribute('aria-label', $('.mavi-hero-title', info).textContent.trim());
     trigger.setAttribute('aria-controls', info.id);
     trigger.setAttribute('aria-expanded', 'false');
-    var controller = { element: callout, close: function () { show(false); } };
+    var controller = {
+      element: callout,
+      close: function () { show(false); },
+      reposition: function () {
+        if (!open || !window.matchMedia('(max-width: 809.98px)').matches) {
+          callout.removeAttribute('data-tooltip-side');
+          return;
+        }
+        var hero = callout.closest('#hero');
+        var limit = Math.min(window.innerHeight, hero ? hero.getBoundingClientRect().bottom : window.innerHeight) - 12;
+        var belowBottom = callout.getBoundingClientRect().top + 50 + info.offsetHeight;
+        callout.setAttribute('data-tooltip-side', belowBottom > limit ? 'above' : 'below');
+      }
+    };
     function show(on) {
       if (on === open) return;
       if (on && activeHotspot && activeHotspot !== controller) activeHotspot.close();
@@ -8702,6 +8715,7 @@ var maviMotion = (() => {
       activeHotspot = on ? controller : activeHotspot === controller ? null : activeHotspot;
       trigger.setAttribute('aria-expanded', String(on));
       info.setAttribute('aria-hidden', String(!on));
+      controller.reposition();
       var before = info.getBoundingClientRect().top;
       callout.classList.toggle('mavi-hotspot-active', on);
       callout.classList.toggle('mavi-hotspot-rest', !on);
@@ -8829,6 +8843,7 @@ var maviMotion = (() => {
         w.style.top = mobile ? (heroReduced.matches ? '0px' : (1000 * p).toFixed(2) + 'px') : '';
         w.style.transform = mobile ? 'none' : 'translateX(-50%)' + (heroReduced.matches ? '' : ' translateY(' + (1000 * p).toFixed(2) + 'px)');
       });
+      if (activeHotspot) activeHotspot.reposition();
     }
     window.addEventListener('scroll', update, {
       passive: true

@@ -59,6 +59,15 @@
   #hero .mavi-hotspot .mavi-hero-panel-10-container {
     opacity: var(--mavi-mobile-art-opacity, 1);
   }
+  #hero .mavi-hero-tooltip {
+    background: linear-gradient(to bottom, rgb(0 0 0 / .85), rgb(0 0 0 / .75)) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+  #hero .mavi-hotspot[data-tooltip-side="above"] .mavi-hero-tooltip {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
   #hero .mavi-hero-caption,
   #hero .mavi-hero-bottom-2 { align-items: center; }
   #hero .mavi-hero-panel-9 { display: none; }
