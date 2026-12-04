@@ -9413,21 +9413,58 @@ var maviMotion = (() => {
   });
 
   $$('#newsletter form').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
+    var sending = false;
+    var submitted = false;
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (sending || submitted) return;
       var input = $('input[type="email"]', form);
-      if (input && !input.checkValidity()) {
+      if (!input) return;
+      if (!input.checkValidity()) {
         input.reportValidity();
         return;
       }
+      // The existing hidden fields catch automated submissions.
+      if ($$('input[name="website"], input[name="company"]', form).some(function (field) { return field.value.trim(); })) return;
       var btn = $('button[type="submit"]', form);
       if (!btn) return;
-      btn.classList.remove('mavi-subscribe-ready');
-      btn.classList.add('mavi-subscribe-complete');
-      btn.setAttribute('data-state', 'Success');
       var p = $('p', btn);
-      if (p) p.textContent = 'Vielen Dank';
+      var originalLabel = p ? p.textContent : '';
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 20000);
+      sending = true;
       btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        var response = await fetch('https://formsubmit.co/ajax/nicoletaenzer17@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            email: input.value.trim(),
+            _subject: 'Mavi – Neue Anmeldung für Updates',
+            _template: 'table',
+            _url: 'https://logomavi.de/',
+            Nachricht: 'Diese E-Mail-Adresse möchte Neuigkeiten zu Mavi erhalten.'
+          })
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        var result = await response.json();
+        if (result.success !== true && result.success !== 'true') throw new Error('Submission not accepted');
+        submitted = true;
+        btn.classList.remove('mavi-subscribe-ready');
+        btn.classList.add('mavi-subscribe-complete');
+        btn.setAttribute('data-state', 'Success');
+        if (p) p.textContent = 'Vielen Dank';
+      } catch (error) {
+        if (p) p.textContent = originalLabel;
+        window.alert('Deine Anmeldung konnte gerade nicht gesendet werden. Bitte versuche es später erneut.');
+      } finally {
+        clearTimeout(timeout);
+        sending = false;
+        btn.disabled = submitted;
+        btn.removeAttribute('aria-busy');
+      }
     });
     var input = $('input[type="email"]', form);
     if (input) input.addEventListener('input', function () {
